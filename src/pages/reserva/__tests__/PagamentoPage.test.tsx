@@ -20,7 +20,7 @@ const reserva: ReservaRes = {
   expiraEm: new Date(Date.now() + 15 * 60_000).toISOString(), prorrogada: false,
   responsavelNome: 'Marina Souza', responsavelEmail: 'marina@example.com', celular: '+55 54 99999-0000',
   hospedes: [], extras: [], combo: null, cupom: null, pedidoEspecial: null, lateCheckout: false,
-  valorDiarias: 78000, valorExtras: 0, valorCombo: 0, desconto: 0, total: 78000, pago: false, checkinOnlineEm: null,
+  valorDiarias: 78000, valorExtras: 0, valorCombo: 0, desconto: 0, total: 78000, pago: false, checkinOnlineEm: null, fotoUrl: null,
 };
 
 function renderizar() {

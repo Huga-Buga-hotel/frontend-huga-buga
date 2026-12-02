@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api/endpoints';
-import { isApiError, reservaEmails } from '../api/client';
+import { isApiError, reservaEmails, urlArquivo } from '../api/client';
 import { useAuth } from '../context/auth';
 import { useLang } from '../hooks';
 import { Banner, Button, Icon, ImageSlot, Sk } from '../components/ui/basics';
@@ -127,7 +127,7 @@ export default function ExperienciasPage() {
           {destaque && (
             <div className="exp-destaque">
               <div style={{ position: 'relative', minHeight: 240 }}>
-                <ImageSlot caption={t('experiencias.fotoDe', { nome: destaque.nome })} dark />
+                <ImageSlot caption={t('experiencias.fotoDe', { nome: destaque.nome })} dark src={urlArquivo(destaque.fotoUrl)} />
                 <span className="tag tag--fogo" style={{ position: 'absolute', top: 16, left: 16 }}>{destaque.destaque}</span>
               </div>
               <div className="exp-destaque__txt">
@@ -167,8 +167,8 @@ export default function ExperienciasPage() {
               return (
                 <article key={a.id} className="exp-card card card--sombra">
                   <div className="exp-card__img">
-                    <ImageSlot caption={t('experiencias.fotoDe', { nome: a.nome })} mask="lasca" className="hide-mobile" />
-                    <ImageSlot caption={a.nome} radius={10} className="only-mobile" />
+                    <ImageSlot caption={t('experiencias.fotoDe', { nome: a.nome })} mask="lasca" className="hide-mobile" src={urlArquivo(a.fotoUrl)} />
+                    <ImageSlot caption={a.nome} radius={10} className="only-mobile" src={urlArquivo(a.fotoUrl)} />
                     <span className="tag tag--papel hide-mobile" style={{ position: 'absolute', top: 10, left: 10, fontSize: 11, padding: '4px 9px' }}>{t(`experiencias.catTag.${a.categoria}`)}</span>
                   </div>
                   <div className="exp-card__body">

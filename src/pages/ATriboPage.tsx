@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useLang } from '../hooks';
 import { Button, Icon, ImageSlot } from '../components/ui/basics';
 import { Faixa } from './HomePage';
+import { FOTOS_HOTEL } from '../assets/fotos';
 
 /** "A Tribo": sobre o hotel, perguntas frequentes, regras e contato (sem prancha própria no Figma: segue o sistema de design). */
 export default function ATriboPage() {
@@ -21,7 +22,7 @@ export default function ATriboPage() {
           <h1 className="t-h1">{t('tribo.titulo')}</h1>
           <p className="t-body-l" style={{ maxWidth: 520 }}>{t('tribo.texto')}</p>
         </div>
-        <div style={{ height: 320 }}><ImageSlot caption={t('home.fotoHero')} mask="heroDesk" /></div>
+        <div style={{ height: 320 }}><ImageSlot caption={t('home.fotoHero')} mask="heroDesk" src={FOTOS_HOTEL.entrada} /></div>
       </section>
       <div className="hide-mobile"><Faixa /></div>
       <section className="container section tribo-grid">

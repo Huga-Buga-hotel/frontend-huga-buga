@@ -8,6 +8,8 @@ import { SearchBoard } from '../components/busca/SearchBoard';
 import { CavernaCardGrid, CavernaCardMini } from '../components/cavernas/CavernaCards';
 import { duracao, hora, nota, numero } from '../lib/format';
 import type { AtividadeRes, CavernaCardRes } from '../api/types';
+import { urlArquivo } from '../api/client';
+import { FOTOS_HOTEL } from '../assets/fotos';
 
 export function Faixa() {
   const { t } = useLang();
@@ -55,7 +57,7 @@ export default function HomePage() {
             <Icon name="local_fire_department" fill size={18} />
             {t('home.selo')}
           </span>
-          <div className="home-hero__img only-mobile"><ImageSlot caption={t('home.fotoHeroMob')} mask="heroMob" /></div>
+          <div className="home-hero__img only-mobile"><ImageSlot caption={t('home.fotoHeroMob')} mask="heroMob" src={FOTOS_HOTEL.entrada} /></div>
           <h1 className="home-hero__title">
             {t('home.titulo1')} <span className="t-fogo">{t('home.titulo2')}</span>
           </h1>
@@ -71,7 +73,7 @@ export default function HomePage() {
           )}
         </div>
         <div className="home-hero__media hide-mobile">
-          <ImageSlot caption={t('home.fotoHero')} mask="heroDesk" />
+          <ImageSlot caption={t('home.fotoHero')} mask="heroDesk" src={FOTOS_HOTEL.entrada} />
           <div className="home-hero__badge">
             <div className="home-hero__badge-ic"><Icon name="child_care" size={24} /></div>
             <div><div style={{ fontWeight: 800, fontSize: 15 }}>{t('home.criancaGratis')}</div><div style={{ fontSize: 13, color: 'var(--texto-2)' }}>{t('home.criancaKit')}</div></div>
@@ -124,7 +126,7 @@ export default function HomePage() {
           <div className="home-aventuras">
             {home.data!.aventuras.slice(0, 4).map((a) => (
               <Link key={a.id} to="/experiencias" className="home-aventura">
-                <div className="home-aventura__seixo"><ImageSlot caption={a.nome} circle /></div>
+                <div className="home-aventura__seixo"><ImageSlot caption={a.nome} circle src={urlArquivo(a.fotoUrl)} /></div>
                 <div style={{ font: "900 22px/1.1 'Londrina Solid',sans-serif" }}>{a.nome}</div>
                 <div style={{ fontSize: 14, color: 'var(--texto-2)' }}>{aventuraDesc(a, t)}</div>
               </Link>
@@ -136,7 +138,7 @@ export default function HomePage() {
       {/* BANQUETE */}
       <section className="container" style={{ paddingBottom: 64 }}>
         <div className="home-banquete">
-          <div style={{ position: 'relative', minHeight: 260 }}><ImageSlot caption={t('home.fotoBanquete')} dark /></div>
+          <div style={{ position: 'relative', minHeight: 260 }}><ImageSlot caption={t('home.fotoBanquete')} dark src={FOTOS_HOTEL.banqueteBrasa} /></div>
           <div className="home-banquete__txt">
             <span className="eyebrow" style={{ color: 'var(--tocha)' }}>{t('home.restaurante')}</span>
             <h2 className="t-h2">{t('comum.banquete')}</h2>
