@@ -3,6 +3,20 @@ import type { ErroResposta, TokensRes } from './types';
 /** URL base da API (com /api/v1). Configure em .env: VITE_API_URL. */
 export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:8080/api/v1').replace(/\/$/, '');
 
+/** Raiz do servidor da API (sem o /api/v1), onde ficam /fotos/... e /api/v1/arquivos/... */
+const RAIZ_SERVIDOR = API_URL.replace(/\/api\/v\d+$/, '');
+
+/**
+ * Fotos chegam da API com caminho relativo à raiz do servidor ("/fotos/cavernas/x/1.jpg",
+ * "/api/v1/arquivos/relatos/y.jpg"). Num <img> isso seria buscado no endereço do SITE: aqui vira a URL
+ * completa no servidor da API. URL absoluta passa como está; vazio vira null (o ImageSlot mostra o placeholder).
+ */
+export function urlArquivo(caminho?: string | null): string | null {
+  if (!caminho) return null;
+  if (/^(https?:|data:|blob:)/i.test(caminho)) return caminho;
+  return RAIZ_SERVIDOR + (caminho.startsWith('/') ? caminho : '/' + caminho);
+}
+
 /* =========================================================================
    Tokens: access token na memória + storage; refresh token em localStorage
    (com "lembrar de mim") ou sessionStorage (sem).

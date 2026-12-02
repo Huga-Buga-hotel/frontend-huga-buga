@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Icon, ImageSlot } from '../ui/basics';
 import { useFavoritos, useLang } from '../../hooks';
 import { api } from '../../api/endpoints';
+import { urlArquivo } from '../../api/client';
 import { addDays, brl, diaMes, nota } from '../../lib/format';
 import { PRAZO_CANCELAR_DIAS } from '../../lib/regras';
 import type { CavernaCardRes, ComodidadeRes } from '../../api/types';
@@ -40,7 +41,7 @@ export function CavernaCardGrid({ c, qs }: { c: CavernaCardRes; qs?: string }) {
   return (
     <article className="cc card card--sombra">
       <Link to={cavernaHref(c, qs)} className="cc__media" aria-label={c.nome}>
-        <ImageSlot caption={t('home.fotoDe', { nome: c.nome })} mask="lasca" />
+        <ImageSlot caption={t('home.fotoDe', { nome: c.nome })} mask="lasca" src={urlArquivo(c.fotoUrl)} />
         <span className="tag tag--papel cc__tag">{t(`comum.categoria.${c.categoria}`)}</span>
       </Link>
       <FavBtn c={c} className="cc__fav" />
@@ -68,7 +69,7 @@ export function CavernaCardMini({ c }: { c: CavernaCardRes }) {
   const { lang } = useLang();
   return (
     <Link to={cavernaHref(c)} className="cc-mini">
-      <div style={{ height: 110 }}><ImageSlot caption={c.nome} radius={10} /></div>
+      <div style={{ height: 110 }}><ImageSlot caption={c.nome} radius={10} src={urlArquivo(c.fotoUrl)} /></div>
       <div className="row between" style={{ fontWeight: 800, fontSize: 14, gap: 8 }}><span>{c.nome}</span><span>{brl(c.precoBaseCentavos, lang)}</span></div>
     </Link>
   );
@@ -84,8 +85,8 @@ export function CavernaListItem({ c, noites, qs, checkIn }: { c: CavernaCardRes;
   return (
     <article className="cl card card--sombra">
       <Link to={href} className="cl__media" aria-label={c.nome}>
-        <ImageSlot caption={t('home.fotoDe', { nome: c.nome })} mask="lasca" className="hide-mobile" />
-        <ImageSlot caption={c.nome} radius={10} className="only-mobile" />
+        <ImageSlot caption={t('home.fotoDe', { nome: c.nome })} mask="lasca" className="hide-mobile" src={urlArquivo(c.fotoUrl)} />
+        <ImageSlot caption={c.nome} radius={10} className="only-mobile" src={urlArquivo(c.fotoUrl)} />
         {c.ultimas && c.unidadesLivres != null && (
           <span className="tag tag--fogo cl__hot"><Icon name="local_fire_department" />{t('comum.ultimas', { n: c.unidadesLivres })}</span>
         )}

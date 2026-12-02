@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../api/endpoints';
-import { isApiError } from '../../api/client';
+import { isApiError, urlArquivo } from '../../api/client';
 import { useLang } from '../../hooks';
 import { Badge, Banner, Button, ButtonLink, Icon, ImageSlot, Sk } from '../../components/ui/basics';
 import { Tabs, TextareaField } from '../../components/ui/form';
@@ -94,8 +94,8 @@ function CardConfirmada({ r, onCancelar, onAlterar }: { r: ReservaResumoRes; onC
   return (
     <article className="card card--l minhas-card">
       <div className="minhas-card__img" style={{ height: 230 }}>
-        <ImageSlot caption={r.cavernaNome} mask="lasca" className="hide-mobile" />
-        <ImageSlot caption={r.cavernaNome} className="only-mobile" />
+        <ImageSlot caption={r.cavernaNome} mask="lasca" className="hide-mobile" src={urlArquivo(r.fotoUrl)} />
+        <ImageSlot caption={r.cavernaNome} className="only-mobile" src={urlArquivo(r.fotoUrl)} />
         <span className="tag tag--caverna only-mobile" style={{ position: 'absolute', right: 10, top: 10 }}>{dias === 0 ? t('minhas.hoje') : t('minhas.emDias', { count: dias })}</span>
       </div>
       <div className="stack minhas-card__body" style={{ gap: 12, padding: '8px 0' }}>
@@ -147,7 +147,7 @@ function CardMini({ r, onAvaliar }: { r: ReservaResumoRes; onAvaliar: () => void
   const aguardando = r.status === 'PENDENTE' || r.status === 'AGUARDANDO_PAGAMENTO';
   return (
     <article className="card minhas-mini">
-      <div style={{ height: 110 }}><ImageSlot caption={r.cavernaNome} radius={12} /></div>
+      <div style={{ height: 110 }}><ImageSlot caption={r.cavernaNome} radius={12} src={urlArquivo(r.fotoUrl)} /></div>
       <div className="stack" style={{ gap: 6 }}>
         <Badge kind={seloStatus(r.status)} icon={ICONE[r.status]}>{t(`comum.status.${r.status}`)}</Badge>
         <div className="t-h5" style={{ fontSize: 26 }}>{r.cavernaNome}</div>

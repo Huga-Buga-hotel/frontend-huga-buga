@@ -1,4 +1,4 @@
-import { type ButtonHTMLAttributes, type ReactNode, forwardRef, type CSSProperties } from 'react';
+import { type ButtonHTMLAttributes, type ReactNode, forwardRef, type CSSProperties, useState } from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 
 /* ---------- Ícone Material Symbols Rounded ---------- */
@@ -123,6 +123,9 @@ export function ImageSlot({ caption, mask, radius, circle, dark, src, alt, class
   src?: string | null; alt?: string; className?: string; style?: CSSProperties;
 }) {
   const clip = mask ? (mask in MASKS ? MASKS[mask as keyof typeof MASKS] : mask) : undefined;
+  // se a foto não carregar (API fora do ar, arquivo removido), volta para o placeholder em vez da imagem quebrada
+  const [falhou, setFalhou] = useState<string | null>(null);
+  const mostrar = src && falhou !== src ? src : null;
   const frameStyle: CSSProperties = {
     clipPath: clip,
     borderRadius: circle ? '50%' : radius,
@@ -130,8 +133,8 @@ export function ImageSlot({ caption, mask, radius, circle, dark, src, alt, class
   return (
     <div className={`img-slot ${dark ? 'img-slot--dark' : ''} ${className}`} style={style} role="img" aria-label={alt ?? caption}>
       <div className="img-slot__frame" style={frameStyle}>
-        {src ? (
-          <img src={src} alt={alt ?? caption} loading="lazy" />
+        {mostrar ? (
+          <img src={mostrar} alt={alt ?? caption} loading="lazy" onError={() => setFalhou(mostrar)} />
         ) : (
           <>
             {PHOTO_ICON}
