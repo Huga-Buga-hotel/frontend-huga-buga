@@ -25,6 +25,18 @@ O backend já libera o CORS de `http://localhost:5173` por padrão (`CORS_ORIGEN
 | `npm test` | Testes (Vitest), uma vez |
 | `npm run test:watch` | Testes em modo observação |
 
+### Com Docker
+
+Gera o build de produção e serve com nginx (as rotas funcionam ao recarregar a página):
+
+```bash
+docker build -t hugabuga-site .
+docker run --rm -p 5173:80 hugabuga-site        # http://localhost:5173
+```
+
+A URL da API entra no bundle durante o build. Para outro endereço, gere a imagem de novo com
+`--build-arg VITE_API_URL=https://<api>/api/v1`. Para desenvolver, use `npm run dev`.
+
 ### Contas de teste (carga `V2__dados_iniciais.sql` do backend)
 
 | Papel | E-mail / senha |
