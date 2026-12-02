@@ -10,6 +10,7 @@ import { Checkbox, SelectField, Segmented, TextField } from '../../components/ui
 import { useToast } from '../../components/ui/overlay';
 import { usePaises } from '../reserva/HospedesPage';
 import { cpfOk, emailOk, forcaSenha, formatarCelular, formatarCpf, SENHA_MINIMA, soDigitos } from '../../lib/regras';
+import { FOTOS_HOTEL } from '../../assets/fotos';
 
 type Aba = 'entrar' | 'criar';
 
@@ -23,7 +24,7 @@ export default function EntrarPage({ criar }: { criar?: boolean }) {
   return (
     <div className="login">
       <div className="login__foto hide-mobile">
-        <ImageSlot caption={t('conta.fotoLogin')} />
+        <ImageSlot caption={t('conta.fotoLogin')} src={FOTOS_HOTEL.triboFogueira} />
         <div className="login__quote">
           <div style={{ font: "900 28px/1.1 'Londrina Solid',sans-serif" }}>{t('conta.citacao')}</div>
           <div style={{ fontSize: 13, color: 'var(--osso-2)', marginTop: 8 }}>{t('conta.citacaoAutor')}</div>

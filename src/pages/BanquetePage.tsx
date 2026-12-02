@@ -12,6 +12,7 @@ import { ErrorState } from '../components/ui/states';
 import { addDays, brl, dataCurta, hojeISO, hora } from '../lib/format';
 import { emailOk, formatarCelular, soDigitos } from '../lib/regras';
 import type { CategoriaCardapio, MesaRes } from '../api/types';
+import { FOTOS_HOTEL } from '../assets/fotos';
 
 const CATS: CategoriaCardapio[] = ['NA_FOGUEIRA', 'ENTRADAS', 'MENU_KIDS', 'DA_HORTA', 'SOBREMESAS', 'POCOES'];
 
@@ -51,8 +52,8 @@ export default function BanquetePage() {
           </div>
         </div>
         <div className="ban-hero__img" style={{ height: 360 }}>
-          <ImageSlot caption={t('banquete.fotoSalao')} mask="heroDesk" className="hide-mobile" />
-          <ImageSlot caption={t('banquete.fotoMob')} className="only-mobile" />
+          <ImageSlot caption={t('banquete.fotoSalao')} mask="heroDesk" src={FOTOS_HOTEL.banqueteSalao} className="hide-mobile" />
+          <ImageSlot caption={t('banquete.fotoMob')} src={FOTOS_HOTEL.banqueteSalao} className="only-mobile" />
           <div className="ban-hero__over">
             <div style={{ font: "900 34px/1 'Londrina Solid',sans-serif" }}>{t('banquete.titulo')}</div>
             {rest.data && (

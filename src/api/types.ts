@@ -89,7 +89,7 @@ export interface HomeRes {
 // ---------- atividades ----------
 export interface AtividadeRes {
   id: UUID; nome: string; categoria: CategoriaAtividade; descricao: string; duracaoMin: number;
-  idadeMin: number | null; idadeMax: number | null; precoCentavos: number; cobranca: string; destaque: string | null;
+  idadeMin: number | null; idadeMax: number | null; precoCentavos: number; cobranca: string; destaque: string | null; fotoUrl: string | null;
 }
 export interface CatalogoRes { itens: AtividadeRes[]; contagemPorCategoria: Record<string, number> }
 export interface SessaoRes { id: UUID; inicio: ISODateTime; vagasTotais: number; vagasLivres: number; esgotada: boolean }
@@ -145,7 +145,7 @@ export interface ReservaRes {
   expiraEm: ISODateTime | null; prorrogada: boolean; responsavelNome: string | null; responsavelEmail: string | null;
   celular: string | null; hospedes: HospedeDto[]; extras: ExtraSelecionadoRes[]; combo: ComboSelecionadoRes | null;
   cupom: string | null; pedidoEspecial: string | null; lateCheckout: boolean; valorDiarias: number; valorExtras: number;
-  valorCombo: number; desconto: number; total: number; pago: boolean; checkinOnlineEm: ISODateTime | null;
+  valorCombo: number; desconto: number; total: number; pago: boolean; checkinOnlineEm: ISODateTime | null; fotoUrl: string | null;
 }
 export interface AlterarDatasRes { reserva: ReservaRes; diferencaCentavos: number }
 export interface CancelarRes { reserva: ReservaRes; reembolsoCentavos: number; multaCentavos: number }

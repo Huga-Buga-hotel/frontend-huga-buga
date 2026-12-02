@@ -15,6 +15,7 @@ import { CavernaListItem, CavernaListSkeleton } from '../components/cavernas/Cav
 import { brl, intervalo, noites as calcNoites } from '../lib/format';
 import { emailOk } from '../lib/regras';
 import type { CategoriaCaverna, FiltrosRes } from '../api/types';
+import { FOTOS_AVISO } from '../assets/fotos';
 
 const CATS: CategoriaCaverna[] = ['FAMILIA', 'CASAL', 'AMIGOS', 'GRUPO'];
 const PAGE_SIZE = 10;
@@ -301,7 +302,7 @@ function SemDisponibilidade({ busca, sugestoes, onSugestao, onAvisar, onTribo }:
   return (
     <div className="stack" style={{ gap: 22 }}>
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,200px) 1fr', gap: 28, alignItems: 'center' }}>
-        <div style={{ height: 170 }} className="hide-mobile"><ImageSlot caption={t('lista.lotadoImg')} mask="vazio" /></div>
+        <div style={{ height: 170 }} className="hide-mobile"><ImageSlot caption={t('lista.lotadoImg')} mask="vazio" src={FOTOS_AVISO.portaFechada} /></div>
         <div className="stack" style={{ gap: 10, gridColumn: 'span 1' }}>
           <h2 className="t-h3">{t('lista.lotadoTitulo')}</h2>
           <p style={{ fontSize: 16, lineHeight: 1.5, color: 'var(--texto-corpo)' }}>

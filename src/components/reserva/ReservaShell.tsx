@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Trans } from 'react-i18next';
 import { api } from '../../api/endpoints';
-import { isApiError } from '../../api/client';
+import { isApiError, urlArquivo } from '../../api/client';
 import { useCountdown, useLang, useTriboTexto } from '../../hooks';
 import { Button, Icon, ImageSlot } from '../ui/basics';
 import { Modal, ModalIcon } from '../ui/overlay';
@@ -106,7 +106,7 @@ export function Resumo({ r, children, completo }: { r: ReservaRes; children?: Re
     <aside className="card card--l resumo-aside" aria-label={t('reserva.resumoCacada')}>
       {completo ? (
         <>
-          <div style={{ height: 150 }}><ImageSlot caption={r.cavernaNome} mask="lasca" /></div>
+          <div style={{ height: 150 }}><ImageSlot caption={r.cavernaNome} mask="lasca" src={urlArquivo(r.fotoUrl)} /></div>
           <div>
             <div className="t-h5" style={{ fontSize: 26 }}>{r.cavernaNome}</div>
             <div className="t-muted" style={{ fontSize: 13, marginTop: 4 }}>{r.unidadeCodigo}</div>

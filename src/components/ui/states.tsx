@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button, Feet, Icon, ImageSlot } from './basics';
 import { useLang } from '../../hooks';
 import { isApiError } from '../../api/client';
+import { FOTOS_AVISO } from '../../assets/fotos';
 
 /** Carregando página: pegadas andando. */
 export function PageLoader({ texto }: { texto?: string }) {
@@ -52,7 +53,7 @@ export function ErrorState({ erro, onRetry, compacto }: { erro: unknown; onRetry
   const texto = rede ? t('estados.redeTexto') : (api?.message ?? '');
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, textAlign: 'center', padding: compacto ? 24 : '64px 24px' }} role="alert">
-      {!compacto && <div style={{ width: 260, height: 180 }}><ImageSlot caption={t('estados.redeImg')} mask="heroDesk" /></div>}
+      {!compacto && <div style={{ width: 260, height: 180 }}><ImageSlot caption={t('estados.redeImg')} mask="heroDesk" src={FOTOS_AVISO.cabos} /></div>}
       <div className="t-h3" style={{ fontSize: compacto ? 28 : 36 }}>{titulo}</div>
       <p style={{ fontSize: 15, lineHeight: 1.5, color: 'var(--texto-corpo)', maxWidth: 380 }}>{texto}</p>
       <div className="row wrap" style={{ gap: 10, justifyContent: 'center' }}>
@@ -67,7 +68,7 @@ export function ErrorState({ erro, onRetry, compacto }: { erro: unknown; onRetry
 export function EmptyState({ img, titulo, texto, children }: { img?: string; titulo: string; texto?: ReactNode; children?: ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, textAlign: 'center', padding: '40px 24px' }}>
-      {img && <div style={{ width: 220, height: 160 }}><ImageSlot caption={img} mask="vazio" /></div>}
+      {img && <div style={{ width: 220, height: 160 }}><ImageSlot caption={img} mask="vazio" src={FOTOS_AVISO.cavernaVazia} /></div>}
       <div className="t-h3" style={{ fontSize: 30 }}>{titulo}</div>
       {texto && <p style={{ fontSize: 15, lineHeight: 1.5, color: 'var(--texto-corpo)', maxWidth: 420 }}>{texto}</p>}
       {children}
@@ -88,7 +89,7 @@ export function NotFoundContent() {
           <Link to="/cavernas" className="btn btn--contorno btn--md">{t('home.verCavernas')}</Link>
         </div>
       </div>
-      <div style={{ height: 340 }}><ImageSlot caption={t('estados.naoExisteImg')} mask="heroDesk" /></div>
+      <div style={{ height: 340 }}><ImageSlot caption={t('estados.naoExisteImg')} mask="heroDesk" src={FOTOS_AVISO.tRex} /></div>
     </div>
   );
 }

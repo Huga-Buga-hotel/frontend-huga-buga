@@ -79,7 +79,7 @@ Variáveis `VITE_*` entram no bundle na hora do build: para produção, gere o b
 - **Erros** da API viram `ApiError` (`codigo`, `campos`, `ref`); falha de rede vira o estado "o mamute tropeçou no cabo".
 - **Idioma:** PT, EN e ES completos (`src/i18n`). A escolha fica no navegador e, logado, é sincronizada com `/me/preferencias`. Um teste garante que EN e ES têm as mesmas chaves e variáveis do PT.
 - **Chat do Bugão:** texto (`/chat`) e áudio gravado no navegador (`/chat/audio`). O microfone exige HTTPS (ou `localhost`).
-- **Imagens:** as fotos das cavernas e das avaliações vêm da API com caminho relativo (`/fotos/...`, `/api/v1/arquivos/...`); `urlArquivo()` (`api/client.ts`) monta a URL no servidor da API. O `ImageSlot` mostra a foto com as máscaras "lascadas" do Figma e volta para o placeholder se ela não carregar. Banquete, experiências e a foto principal da Home continuam como placeholder (a API não tem foto para eles).
+- **Imagens:** as fotos das cavernas, das atividades e das avaliações vêm da API com caminho relativo (`/fotos/...`, `/api/v1/arquivos/...`); `urlArquivo()` (`api/client.ts`) monta a URL no servidor da API. O `ImageSlot` mostra a foto com as máscaras "lascadas" do Figma e volta para o placeholder se ela não carregar. As fotos do hotel (Home, A Tribo, O Banquete e login) também vêm da API; as das telas de aviso (404, sem rede, lotado, sem reservas) ficam em `src/assets/fotos/`, para aparecerem mesmo com a API fora do ar. Todas são do [Unsplash](https://unsplash.com/license): créditos das da API em `CREDITOS-FOTOS.md` do backend e das do site em `src/assets/fotos/CREDITOS.md`.
 
 ## Estrutura
 
