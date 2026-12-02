@@ -67,7 +67,7 @@ Variáveis `VITE_*` entram no bundle na hora do build: para produção, gere o b
 - **Erros** da API viram `ApiError` (`codigo`, `campos`, `ref`); falha de rede vira o estado "o mamute tropeçou no cabo".
 - **Idioma:** PT, EN e ES completos (`src/i18n`). A escolha fica no navegador e, logado, é sincronizada com `/me/preferencias`. Um teste garante que EN e ES têm as mesmas chaves e variáveis do PT.
 - **Chat do Bugão:** texto (`/chat`) e áudio gravado no navegador (`/chat/audio`). O microfone exige HTTPS (ou `localhost`).
-- **Imagens:** os espaços de foto são placeholders iguais aos do Figma (`ImageSlot`, com as máscaras "lascadas"). Quando houver fotos reais, basta passar `src`.
+- **Imagens:** as fotos das cavernas e das avaliações vêm da API com caminho relativo (`/fotos/...`, `/api/v1/arquivos/...`); `urlArquivo()` (`api/client.ts`) monta a URL no servidor da API. O `ImageSlot` mostra a foto com as máscaras "lascadas" do Figma e volta para o placeholder se ela não carregar. Banquete, experiências e a foto principal da Home continuam como placeholder (a API não tem foto para eles).
 
 ## Estrutura
 

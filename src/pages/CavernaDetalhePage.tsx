@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { api } from '../api/endpoints';
-import { isApiError, reservaEmails } from '../api/client';
+import { isApiError, reservaEmails, urlArquivo } from '../api/client';
 import { useAuth } from '../context/auth';
 import { buscaDeParams, useBusca } from '../context/busca';
 import { useFavoritos, useLang, useTriboTexto } from '../hooks';
@@ -86,9 +86,12 @@ function Detalhe({ d, busca, setBusca, t, lang }: {
   const hOut = filtros.data?.horarioCheckOut ?? '12:00';
   const fav = ids.has(c.id);
   const fotos = d.fotos.length ? d.fotos : [{ url: '', legenda: c.nome }];
-  // a galeria sempre tem 5 quadros (como no Figma): completa com as comodidades da caverna
-  const quadros = [...fotos.map((f) => f.legenda), ...d.comodidades.map((x) => x.nome), t('detalhe.fixos.cafe'), t('detalhe.vista')].slice(0, 5);
-  while (quadros.length < 5) quadros.push(c.nome);
+  // a galeria sempre tem 5 quadros (como no Figma): as fotos e, depois, as comodidades da caverna como placeholders
+  const quadros: { legenda: string; src: string | null }[] = [
+    ...fotos.map((f) => ({ legenda: f.legenda, src: urlArquivo(f.url) })),
+    ...[...d.comodidades.map((x) => x.nome), t('detalhe.fixos.cafe'), t('detalhe.vista')].map((legenda) => ({ legenda, src: null })),
+  ].slice(0, 5);
+  while (quadros.length < 5) quadros.push({ legenda: c.nome, src: null });
 
   const criar = useMutation({
     mutationFn: (email?: string) =>
@@ -213,9 +216,9 @@ function Detalhe({ d, busca, setBusca, t, lang }: {
             </div>
           </div>
           <div className="det-galeria">
-            {quadros.map((legenda, i) => (
+            {quadros.map(({ legenda, src }, i) => (
               <div key={i}>
-                <ImageSlot caption={i === 0 ? t('detalhe.fotoPrincipal', { legenda }) : legenda} mask={i === 0 ? 'lasca' : undefined} />
+                <ImageSlot caption={i === 0 ? t('detalhe.fotoPrincipal', { legenda }) : legenda} mask={i === 0 ? 'lasca' : undefined} src={src} alt={legenda} />
                 {i === 4 && (
                   <Button variant="contorno" size="xs" icon="grid_view" className="det-galeria__mais" onClick={() => setGaleria(true)} style={{ background: 'var(--papel)' }}>
                     {t('detalhe.verFotos', { n: fotos.length })}
@@ -276,7 +279,7 @@ function Detalhe({ d, busca, setBusca, t, lang }: {
               <div key={r.id} className="det-relato">
                 <div className="row" style={{ gap: 10 }}><span className="estrelas" aria-label={`${r.nota}/5`}>{'★'.repeat(r.nota)}{'☆'.repeat(5 - r.nota)}</span><b>{r.autor}</b><span className="t-muted" style={{ fontSize: 13 }}>{new Date(r.criadoEm).toLocaleDateString(lang)}</span></div>
                 {r.texto && <p style={{ fontSize: 15, color: 'var(--texto-forte)' }}>{r.texto}</p>}
-                {r.fotos.length > 0 && <div className="det-relato__fotos">{r.fotos.map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</div>}
+                {r.fotos.length > 0 && <div className="det-relato__fotos">{r.fotos.map((u) => <img key={u} src={urlArquivo(u) ?? undefined} alt="" loading="lazy" />)}</div>}
               </div>
             )) : <p className="t-muted">{t('detalhe.semRelatos')}</p>}
           </div>
@@ -303,7 +306,7 @@ function Detalhe({ d, busca, setBusca, t, lang }: {
       <EmailReservaModal open={emailOpen} onClose={() => setEmailOpen(false)} loading={criar.isPending} onConfirm={(e) => criar.mutate(e)} />
       <Modal open={galeria} onClose={() => setGaleria(false)} label={t('detalhe.galeria', { nome: c.nome })} wide>
         <div className="row between"><span className="t-h4">{t('detalhe.galeria', { nome: c.nome })}</span><button className="icon-btn icon-btn--s" onClick={() => setGaleria(false)} aria-label={t('comum.fechar')}><Icon name="close" /></button></div>
-        <div className="grid-2">{fotos.map((f, i) => <div key={i} style={{ height: 200 }}><ImageSlot caption={f.legenda} radius={12} /></div>)}</div>
+        <div className="grid-2">{fotos.map((f, i) => <div key={i} style={{ height: 200 }}><ImageSlot caption={f.legenda} radius={12} src={urlArquivo(f.url)} /></div>)}</div>
       </Modal>
     </div>
   );

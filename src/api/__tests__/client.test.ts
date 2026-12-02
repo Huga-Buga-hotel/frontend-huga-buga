@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { API_URL, ApiError, buildUrl, request, reservaEmails, tokens } from '../client';
+import { API_URL, ApiError, buildUrl, request, reservaEmails, tokens, urlArquivo } from '../client';
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -84,5 +84,21 @@ describe('reservaEmails', () => {
   it('guarda o e-mail por código, sem diferenciar maiúsculas', () => {
     reservaEmails.set('hb-7k2m', ' Ana@X.com ');
     expect(reservaEmails.get('HB-7K2M')).toBe('ana@x.com');
+  });
+});
+
+describe('urlArquivo', () => {
+  const raiz = API_URL.replace(/\/api\/v\d+$/, '');
+
+  it('monta a URL no servidor da API (e não no do site) para caminhos relativos', () => {
+    expect(urlArquivo('/fotos/cavernas/toca-do-mamute/1.jpg')).toBe(`${raiz}/fotos/cavernas/toca-do-mamute/1.jpg`);
+    expect(urlArquivo('/api/v1/arquivos/relatos/abc.jpg')).toBe(`${raiz}/api/v1/arquivos/relatos/abc.jpg`);
+    expect(urlArquivo('fotos/x.jpg')).toBe(`${raiz}/fotos/x.jpg`);
+  });
+
+  it('mantém URLs absolutas e transforma vazio em null (placeholder)', () => {
+    expect(urlArquivo('https://cdn.exemplo.com/a.jpg')).toBe('https://cdn.exemplo.com/a.jpg');
+    expect(urlArquivo(null)).toBeNull();
+    expect(urlArquivo('')).toBeNull();
   });
 });
