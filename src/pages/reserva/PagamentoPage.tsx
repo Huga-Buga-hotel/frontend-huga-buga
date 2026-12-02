@@ -18,6 +18,8 @@ import {
 import type { MetodoPagamento, PagamentoRes, ReservaRes } from '../../api/types';
 
 interface UiPag { metodo: MetodoPagamento; pagando: boolean; pix: boolean }
+/** Cartão recusado: a API responde 422 PAGAMENTO_RECUSADO com { cartaoFinal, motivo } em `dados`. */
+interface Recusa { cartaoFinal?: string; motivo?: string }
 
 export default function PagamentoPage() {
   const { codigo = '' } = useParams();
@@ -67,7 +69,7 @@ function Pagamento({ r, pagarRef, onUi }: { r: ReservaRes; pagarRef: React.Mutab
   const [tocou, setTocou] = useState(false);
   const [cupom, setCupom] = useState('');
   const [pix, setPix] = useState<PagamentoRes | null>(null);
-  const [recusa, setRecusa] = useState<PagamentoRes | null>(null);
+  const [recusa, setRecusa] = useState<Recusa | null>(null);
   const prazo = addDays(r.checkIn, -PRAZO_CANCELAR_DIAS);
 
   const erros = metodo === 'CARTAO' ? {
@@ -88,8 +90,13 @@ function Pagamento({ r, pagarRef, onUi }: { r: ReservaRes; pagarRef: React.Mutab
     }),
     onSuccess: (p) => {
       if (p.metodo === 'PIX') { setPix(p); return; }
-      if (p.status === 'RECUSADO') { setRecusa(p); return; }
       concluir();
+    },
+    onError: (e) => {
+      if (isApiError(e) && e.codigo === 'PAGAMENTO_RECUSADO') {
+        const { cartaoFinal, motivo } = e.dados as Recusa;
+        setRecusa({ cartaoFinal, motivo });
+      }
     },
   });
 
@@ -116,7 +123,10 @@ function Pagamento({ r, pagarRef, onUi }: { r: ReservaRes; pagarRef: React.Mutab
     onSuccess: (nova) => qc.setQueryData(['reserva', r.codigo], nova),
   });
 
-  const apiErr = pagar.error && isApiError(pagar.error) ? pagar.error : null;
+  // a recusa do cartão tem o modal próprio (com os atalhos); os demais erros viram banner
+  const apiErr = pagar.error && isApiError(pagar.error) && pagar.error.codigo !== 'PAGAMENTO_RECUSADO' ? pagar.error : null;
+  const motivoRecusa = recusa?.motivo === 'SALDO_INSUFICIENTE' ? t('reserva.motivoSaldo')
+    : recusa?.motivo === 'CARTAO_EXPIRADO' ? t('reserva.motivoExpirado') : t('reserva.motivoOutro');
   const cupomErr = aplicar.error && isApiError(aplicar.error) ? aplicar.error.message : undefined;
   const err = (m?: string) => (tocou ? m : undefined);
   const opcoesParcela = Array.from({ length: PARCELAS_MAX }, (_, i) => i + 1);
@@ -196,7 +206,7 @@ function Pagamento({ r, pagarRef, onUi }: { r: ReservaRes; pagarRef: React.Mutab
         <ModalIcon icon="credit_card_off" kind="erro" />
         <div className="modal__title" style={{ fontSize: 34 }}>{t('reserva.recusadoTitulo')}</div>
         <p className="modal__text">
-          <Trans i18nKey={recusa?.cartaoFinal ? 'reserva.recusadoTexto' : 'reserva.recusadoTextoSemFinal'} values={{ final: recusa?.cartaoFinal ?? '', motivo: recusa?.motivoRecusa ?? '' }} components={{ b: <b />, strong: <b /> }} />
+          <Trans i18nKey={recusa?.cartaoFinal ? 'reserva.recusadoTexto' : 'reserva.recusadoTextoSemFinal'} values={{ final: recusa?.cartaoFinal ?? '', motivo: motivoRecusa }} components={{ b: <b />, strong: <b /> }} />
         </p>
         <RecusaTimer r={r} />
         <div className="modal__actions">
