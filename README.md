@@ -37,12 +37,16 @@ docker run --rm -p 5173:80 hugabuga-site        # http://localhost:5173
 A URL da API entra no bundle durante o build. Para outro endereço, gere a imagem de novo com
 `--build-arg VITE_API_URL=https://<api>/api/v1`. Para desenvolver, use `npm run dev`.
 
+Para subir banco, API, chatbot e site juntos, use o **ambiente completo** do README do `Backend-Huga-Buga` (um comando).
+
 ### Contas de teste (carga `V2__dados_iniciais.sql` do backend)
 
 | Papel | E-mail / senha |
 | --- | --- |
 | Visitante | `marina.souza@example.com` / `Uga!Buga2026` |
 | Admin | `admin@hugabuga.example` / `Admin!Buga2026` |
+
+O checkout pede o CPF: o da Marina é `123.456.789-09`.
 
 ## Variáveis de ambiente
 
@@ -98,7 +102,7 @@ src/
 
 ## Testes
 
-`npm test` roda 42 testes em: regras de negócio, formatação, busca pela URL, cliente da API (erros, header do responsável, refresh do token), paridade das traduções e o componente `Counter`.
+`npm test` roda os testes de: regras de negócio, formatação, busca pela URL, cliente da API (erros, header do responsável, refresh do token, URL das fotos), paridade das traduções, a página de pagamento e os componentes `Counter` e `ImageSlot`.
 
 ## Pendências conhecidas
 
